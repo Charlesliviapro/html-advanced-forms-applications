@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search UI Example</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Advanced Search Interface</h1>
+        <p class="description">Real-time search with filters and instant results. Type to search through sample data.</p>
+        
+        <form id="searchForm" onsubmit="return false;">
+            <div class="form-group">
+                <label for="searchInput" class="sr-only">Search</label>
+                <div class="search-container">
+                    <span class="search-icon">🔍</span>
+                    <input 
+                        type="search" 
+                        id="searchInput" 
+                        name="search" 
+                        class="search-input"
+                        placeholder="Search articles, tutorials, or documentation..."
+                        aria-label="Search content"
+                        autocomplete="off"
+                    >
+                </div>
+            </div>
+
+            <div class="search-filters" role="group" aria-label="Search filters">
+                <button 
+                    type="button" 
+                    class="filter-chip active" 
+                    data-filter="all"
+                    aria-pressed="true"
+                >
+                    All Content
+                </button>
+                <button 
+                    type="button" 
+                    class="filter-chip" 
+                    data-filter="articles"
+                    aria-pressed="false"
+                >
+                    Articles
+                </button>
+                <button 
+                    type="button" 
+                    class="filter-chip" 
+                    data-filter="tutorials"
+                    aria-pressed="false"
+                >
+                    Tutorials
+                </button>
+                <button 
+                    type="button" 
+                    class="filter-chip" 
+                    data-filter="documentation"
+                    aria-pressed="false"
+                >
+                    Documentation
+                </button>
+                <button 
+                    type="button" 
+                    class="filter-chip" 
+                    data-filter="videos"
+                    aria-pressed="false"
+                >
+                    Videos
+                </button>
+            </div>
+        </form>
+
+        <div class="search-results" id="searchResults" role="region" aria-live="polite" aria-label="Search results">
+            <p style="color: #666; text-align: center; padding: 20px;">
+                Enter a search term to see results
+            </p>
+        </div>
+
+        <div class="nav-links">
+            <a href="index.html">← Back to Examples</a>
+        </div>
+    </div>
+
+    <script src="search-ui.js"></script>
+</body>
+</html>
