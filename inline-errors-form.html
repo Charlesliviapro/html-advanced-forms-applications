@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inline Error Messages - Advanced HTML Forms</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <a href="index.html" class="back-link">← Back to Examples</a>
+    
+    <div class="form-container">
+        <h1>Contact Form with Inline Validation</h1>
+        <p class="subtitle">Real-time validation with accessible error messages</p>
+        
+        <form id="contactForm" novalidate>
+            <div class="form-group">
+                <label for="fullName">Full Name *</label>
+                <input 
+                    type="text" 
+                    id="fullName" 
+                    name="fullName" 
+                    required
+                    minlength="2"
+                    aria-required="true"
+                    aria-describedby="fullName-error fullName-help"
+                >
+                <span class="error-message" id="fullName-error" role="alert"></span>
+                <small id="fullName-help" style="color: #666; font-size: 0.85rem;">Enter your first and last name</small>
+            </div>
+            
+            <div class="form-group">
+                <label for="email">Email Address *</label>
+                <input 
+                    type="email" 
+                    id="email" 
+                    name="email" 
+                    required
+                    aria-required="true"
+                    aria-describedby="email-error email-help"
+                >
+                <span class="error-message" id="email-error" role="alert"></span>
+                <small id="email-help" style="color: #666; font-size: 0.85rem;">We'll never share your email</small>
+            </div>
+            
+            <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input 
+                    type="tel" 
+                    id="phone" 
+                    name="phone"
+                    pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}"
+                    placeholder="123-456-7890"
+                    aria-describedby="phone-error phone-help"
+                >
+                <span class="error-message" id="phone-error" role="alert"></span>
+                <small id="phone-help" style="color: #666; font-size: 0.85rem;">Format: 123-456-7890 (optional)</small>
+            </div>
+            
+            <div class="form-group">
+                <label for="website">Website URL</label>
+                <input 
+                    type="url" 
+                    id="website" 
+                    name="website"
+                    placeholder="https://example.com"
+                    aria-describedby="website-error website-help"
+                >
+                <span class="error-message" id="website-error" role="alert"></span>
+                <small id="website-help" style="color: #666; font-size: 0.85rem;">Include http:// or https://</small>
+            </div>
+            
+            <div class="form-group">
+                <label for="age">Age *</label>
+                <input 
+                    type="number" 
+                    id="age" 
+                    name="age"
+                    min="18"
+                    max="120"
+                    required
+                    aria-required="true"
+                    aria-describedby="age-error age-help"
+                >
+                <span class="error-message" id="age-error" role="alert"></span>
+                <small id="age-help" style="color: #666; font-size: 0.85rem;">Must be 18 or older</small>
+            </div>
+            
+            <div class="form-group">
+                <label for="subject">Subject *</label>
+                <select id="subject" name="subject" required aria-required="true" aria-describedby="subject-error">
+                    <option value="">Select a subject</option>
+                    <option value="general">General Inquiry</option>
+                    <option value="support">Technical Support</option>
+                    <option value="billing">Billing Question</option>
+                    <option value="feedback">Feedback</option>
+                    <option value="other">Other</option>
+                </select>
+                <span class="error-message" id="subject-error" role="alert"></span>
+            </div>
+            
+            <div class="form-group">
+                <label for="message">Message *</label>
+                <textarea 
+                    id="message" 
+                    name="message"
+                    required
+                    minlength="10"
+                    maxlength="500"
+                    aria-required="true"
+                    aria-describedby="message-error message-counter"
+                ></textarea>
+                <span class="error-message" id="message-error" role="alert"></span>
+                <div style="display: flex; justify-content: space-between; margin-top: 5px;">
+                    <small style="color: #666; font-size: 0.85rem;">Minimum 10 characters</small>
+                    <small id="message-counter" style="color: #666; font-size: 0.85rem;">0 / 500</small>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="priority">Priority Level</label>
+                <div style="display: flex; gap: 20px; margin-top: 10px;">
+                    <label style="display: flex; align-items: center; gap: 5px;">
+                        <input type="radio" name="priority" value="low" checked>
+                        Low
+                    </label>
+                    <label style="display: flex; align-items: center; gap: 5px;">
+                        <input type="radio" name="priority" value="medium">
+                        Medium
+                    </label>
+                    <label style="display: flex; align-items: center; gap: 5px;">
+                        <input type="radio" name="priority" value="high">
+                        High
+                    </label>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label>
+                    <input type="checkbox" name="subscribe" id="subscribe">
+                    Subscribe to our newsletter
+                </label>
+            </div>
+            
+            <div class="form-group">
+                <label>
+                    <input type="checkbox" name="agree" id="agree" required aria-required="true">
+                    I agree to the Privacy Policy *
+                </label>
+                <span class="error-message" id="agree-error" role="alert"></span>
+            </div>
+            
+            <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 20px;">
+                Submit Form
+            </button>
+        </form>
+        
+        <!-- Success Message -->
+        <div id="successMessage" style="display: none; margin-top: 20px; padding: 20px; background: #d4edda; color: #155724; border-radius: 8px; text-align: center;">
+            <h3>✓ Form Submitted Successfully!</h3>
+            <p>Thank you for contacting us. We'll get back to you soon.</p>
+        </div>
+    </div>
+    
+    <script src="inline-errors-form.js"></script>
+</body>
+</html>

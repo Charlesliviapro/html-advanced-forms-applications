@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multi-Step Form - Advanced HTML Forms</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <a href="index.html" class="back-link">← Back to Examples</a>
+    
+    <div class="form-container">
+        <h1>Multi-Step Registration Form</h1>
+        <p class="subtitle">Complete your registration in 3 easy steps</p>
+        
+        <!-- Step Indicator -->
+        <div class="step-indicator">
+            <div class="step-item active" data-step="1">
+                <div class="step-number">1</div>
+                <div class="step-label">Personal Info</div>
+            </div>
+            <div class="step-item" data-step="2">
+                <div class="step-number">2</div>
+                <div class="step-label">Account Details</div>
+            </div>
+            <div class="step-item" data-step="3">
+                <div class="step-number">3</div>
+                <div class="step-label">Preferences</div>
+            </div>
+        </div>
+        
+        <form id="multiStepForm" novalidate>
+            <!-- Step 1: Personal Information -->
+            <div class="step active" data-step="1">
+                <h2>Personal Information</h2>
+                
+                <div class="form-group">
+                    <label for="firstName">First Name *</label>
+                    <input 
+                        type="text" 
+                        id="firstName" 
+                        name="firstName" 
+                        required 
+                        aria-required="true"
+                        aria-describedby="firstName-error"
+                    >
+                    <span class="error-message" id="firstName-error" role="alert"></span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="lastName">Last Name *</label>
+                    <input 
+                        type="text" 
+                        id="lastName" 
+                        name="lastName" 
+                        required
+                        aria-required="true"
+                        aria-describedby="lastName-error"
+                    >
+                    <span class="error-message" id="lastName-error" role="alert"></span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="dateOfBirth">Date of Birth *</label>
+                    <input 
+                        type="date" 
+                        id="dateOfBirth" 
+                        name="dateOfBirth" 
+                        required
+                        aria-required="true"
+                        aria-describedby="dateOfBirth-error"
+                    >
+                    <span class="error-message" id="dateOfBirth-error" role="alert"></span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone">Phone Number *</label>
+                    <input 
+                        type="tel" 
+                        id="phone" 
+                        name="phone" 
+                        pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}"
+                        placeholder="123-456-7890"
+                        required
+                        aria-required="true"
+                        aria-describedby="phone-error"
+                    >
+                    <span class="error-message" id="phone-error" role="alert"></span>
+                </div>
+            </div>
+            
+            <!-- Step 2: Account Details -->
+            <div class="step" data-step="2">
+                <h2>Account Details</h2>
+                
+                <div class="form-group">
+                    <label for="email">Email Address *</label>
+                    <input 
+                        type="email" 
+                        id="email" 
+                        name="email" 
+                        required
+                        aria-required="true"
+                        aria-describedby="email-error"
+                    >
+                    <span class="error-message" id="email-error" role="alert"></span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="username">Username *</label>
+                    <input 
+                        type="text" 
+                        id="username" 
+                        name="username" 
+                        minlength="4"
+                        required
+                        aria-required="true"
+                        aria-describedby="username-error"
+                    >
+                    <span class="error-message" id="username-error" role="alert"></span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password *</label>
+                    <input 
+                        type="password" 
+                        id="password" 
+                        name="password" 
+                        minlength="8"
+                        required
+                        aria-required="true"
+                        aria-describedby="password-error"
+                    >
+                    <span class="error-message" id="password-error" role="alert"></span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password *</label>
+                    <input 
+                        type="password" 
+                        id="confirmPassword" 
+                        name="confirmPassword" 
+                        minlength="8"
+                        required
+                        aria-required="true"
+                        aria-describedby="confirmPassword-error"
+                    >
+                    <span class="error-message" id="confirmPassword-error" role="alert"></span>
+                </div>
+            </div>
+            
+            <!-- Step 3: Preferences -->
+            <div class="step" data-step="3">
+                <h2>Your Preferences</h2>
+                
+                <div class="form-group">
+                    <label for="country">Country *</label>
+                    <select id="country" name="country" required aria-required="true" aria-describedby="country-error">
+                        <option value="">Select a country</option>
+                        <option value="us">United States</option>
+                        <option value="ca">Canada</option>
+                        <option value="uk">United Kingdom</option>
+                        <option value="au">Australia</option>
+                        <option value="de">Germany</option>
+                        <option value="fr">France</option>
+                        <option value="other">Other</option>
+                    </select>
+                    <span class="error-message" id="country-error" role="alert"></span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="interests">Interests</label>
+                    <textarea 
+                        id="interests" 
+                        name="interests" 
+                        placeholder="Tell us about your interests..."
+                        aria-describedby="interests-help"
+                    ></textarea>
+                    <small id="interests-help" style="color: #666;">Optional: Share what you're interested in</small>
+                </div>
+                
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" name="newsletter" id="newsletter">
+                        Subscribe to newsletter
+                    </label>
+                </div>
+                
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" name="terms" id="terms" required aria-required="true">
+                        I agree to the Terms and Conditions *
+                    </label>
+                    <span class="error-message" id="terms-error" role="alert"></span>
+                </div>
+            </div>
+            
+            <!-- Navigation Buttons -->
+            <div class="form-navigation">
+                <button type="button" class="btn btn-secondary" id="prevBtn" style="display: none;">Previous</button>
+                <button type="button" class="btn btn-primary" id="nextBtn">Next</button>
+                <button type="submit" class="btn btn-primary" id="submitBtn" style="display: none;">Submit</button>
+            </div>
+        </form>
+        
+        <!-- Success Message -->
+        <div id="successMessage" style="display: none; margin-top: 20px; padding: 20px; background: #d4edda; color: #155724; border-radius: 8px; text-align: center;">
+            <h3>✓ Registration Successful!</h3>
+            <p>Thank you for completing the registration.</p>
+        </div>
+    </div>
+    
+    <script src="multi-step-form.js"></script>
+</body>
+</html>
