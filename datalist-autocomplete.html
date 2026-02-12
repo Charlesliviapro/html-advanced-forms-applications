@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Datalist Autocomplete - Advanced HTML Forms</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <a href="index.html" class="back-link">← Back to Examples</a>
+    
+    <div class="form-container">
+        <h1>Datalist Autocomplete Form</h1>
+        <p class="subtitle">Native HTML5 autocomplete with datalist elements</p>
+        
+        <form id="autocompleteForm" novalidate>
+            <div class="form-group">
+                <label for="country">Select Country *</label>
+                <input 
+                    type="text" 
+                    id="country" 
+                    name="country"
+                    list="countries"
+                    placeholder="Start typing a country name..."
+                    required
+                    autocomplete="off"
+                    aria-required="true"
+                    aria-describedby="country-error country-help"
+                >
+                <datalist id="countries">
+                    <option value="United States">
+                    <option value="Canada">
+                    <option value="United Kingdom">
+                    <option value="Australia">
+                    <option value="Germany">
+                    <option value="France">
+                    <option value="Italy">
+                    <option value="Spain">
+                    <option value="Netherlands">
+                    <option value="Belgium">
+                    <option value="Switzerland">
+                    <option value="Austria">
+                    <option value="Sweden">
+                    <option value="Norway">
+                    <option value="Denmark">
+                    <option value="Finland">
+                    <option value="Poland">
+                    <option value="Czech Republic">
+                    <option value="Portugal">
+                    <option value="Greece">
+                    <option value="Japan">
+                    <option value="China">
+                    <option value="South Korea">
+                    <option value="India">
+                    <option value="Brazil">
+                    <option value="Mexico">
+                    <option value="Argentina">
+                    <option value="New Zealand">
+                    <option value="Singapore">
+                    <option value="Malaysia">
+                </datalist>
+                <span class="error-message" id="country-error" role="alert"></span>
+                <small id="country-help" style="color: #666; font-size: 0.85rem;">Type to see suggestions</small>
+            </div>
+            
+            <div class="form-group">
+                <label for="city">Select City *</label>
+                <input 
+                    type="text" 
+                    id="city" 
+                    name="city"
+                    list="cities"
+                    placeholder="Start typing a city name..."
+                    required
+                    autocomplete="off"
+                    aria-required="true"
+                    aria-describedby="city-error city-help"
+                >
+                <datalist id="cities">
+                    <option value="New York">
+                    <option value="Los Angeles">
+                    <option value="Chicago">
+                    <option value="Houston">
+                    <option value="Phoenix">
+                    <option value="Philadelphia">
+                    <option value="San Antonio">
+                    <option value="San Diego">
+                    <option value="Dallas">
+                    <option value="San Francisco">
+                    <option value="Toronto">
+                    <option value="Vancouver">
+                    <option value="Montreal">
+                    <option value="London">
+                    <option value="Paris">
+                    <option value="Berlin">
+                    <option value="Madrid">
+                    <option value="Rome">
+                    <option value="Amsterdam">
+                    <option value="Tokyo">
+                    <option value="Sydney">
+                    <option value="Melbourne">
+                    <option value="Singapore">
+                    <option value="Hong Kong">
+                </datalist>
+                <span class="error-message" id="city-error" role="alert"></span>
+                <small id="city-help" style="color: #666; font-size: 0.85rem;">Major cities worldwide</small>
+            </div>
+            
+            <div class="form-group">
+                <label for="language">Programming Language</label>
+                <input 
+                    type="text" 
+                    id="language" 
+                    name="language"
+                    list="languages"
+                    placeholder="e.g., JavaScript, Python..."
+                    autocomplete="off"
+                    aria-describedby="language-help"
+                >
+                <datalist id="languages">
+                    <option value="JavaScript" data-desc="Popular for web development">
+                    <option value="Python" data-desc="Versatile general-purpose language">
+                    <option value="Java" data-desc="Enterprise and Android development">
+                    <option value="C#" data-desc="Microsoft's object-oriented language">
+                    <option value="C++" data-desc="Systems programming language">
+                    <option value="TypeScript" data-desc="JavaScript with type safety">
+                    <option value="PHP" data-desc="Server-side web scripting">
+                    <option value="Ruby" data-desc="Dynamic, object-oriented language">
+                    <option value="Swift" data-desc="iOS and macOS development">
+                    <option value="Go" data-desc="Google's concurrent language">
+                    <option value="Rust" data-desc="Memory-safe systems language">
+                    <option value="Kotlin" data-desc="Modern JVM language">
+                    <option value="SQL" data-desc="Database query language">
+                    <option value="HTML" data-desc="Web markup language">
+                    <option value="CSS" data-desc="Web styling language">
+                </datalist>
+                <small id="language-help" style="color: #666; font-size: 0.85rem;">Optional field</small>
+            </div>
+            
+            <div class="form-group">
+                <label for="framework">Web Framework</label>
+                <input 
+                    type="text" 
+                    id="framework" 
+                    name="framework"
+                    list="frameworks"
+                    placeholder="e.g., React, Vue, Angular..."
+                    autocomplete="off"
+                    aria-describedby="framework-help"
+                >
+                <datalist id="frameworks">
+                    <option value="React">
+                    <option value="Vue.js">
+                    <option value="Angular">
+                    <option value="Svelte">
+                    <option value="Next.js">
+                    <option value="Nuxt.js">
+                    <option value="Express.js">
+                    <option value="Django">
+                    <option value="Flask">
+                    <option value="Laravel">
+                    <option value="Ruby on Rails">
+                    <option value="Spring Boot">
+                    <option value="ASP.NET Core">
+                    <option value="Nest.js">
+                    <option value="FastAPI">
+                </datalist>
+                <small id="framework-help" style="color: #666; font-size: 0.85rem;">Optional field</small>
+            </div>
+            
+            <div class="form-group">
+                <label for="company">Company</label>
+                <input 
+                    type="text" 
+                    id="company" 
+                    name="company"
+                    list="companies"
+                    placeholder="Start typing company name..."
+                    autocomplete="off"
+                    aria-describedby="company-help"
+                >
+                <datalist id="companies">
+                    <option value="Google">
+                    <option value="Microsoft">
+                    <option value="Apple">
+                    <option value="Amazon">
+                    <option value="Meta (Facebook)">
+                    <option value="Netflix">
+                    <option value="Tesla">
+                    <option value="IBM">
+                    <option value="Oracle">
+                    <option value="Salesforce">
+                    <option value="Adobe">
+                    <option value="Intel">
+                    <option value="NVIDIA">
+                    <option value="Spotify">
+                    <option value="Twitter">
+                    <option value="LinkedIn">
+                    <option value="Uber">
+                    <option value="Airbnb">
+                    <option value="Dropbox">
+                    <option value="GitHub">
+                </datalist>
+                <small id="company-help" style="color: #666; font-size: 0.85rem;">Tech companies</small>
+            </div>
+            
+            <div class="form-group">
+                <label for="color">Favorite Color Code</label>
+                <input 
+                    type="text" 
+                    id="color" 
+                    name="color"
+                    list="colors"
+                    placeholder="e.g., #667eea or red..."
+                    autocomplete="off"
+                    aria-describedby="color-help"
+                >
+                <datalist id="colors">
+                    <option value="#667eea" label="Purple">
+                    <option value="#764ba2" label="Dark Purple">
+                    <option value="#f093fb" label="Pink">
+                    <option value="#4facfe" label="Blue">
+                    <option value="#00f2fe" label="Cyan">
+                    <option value="#43e97b" label="Green">
+                    <option value="#38f9d7" label="Mint">
+                    <option value="#fa709a" label="Rose">
+                    <option value="#fee140" label="Yellow">
+                    <option value="#ff6b6b" label="Red">
+                    <option value="#ee5a6f" label="Dark Red">
+                    <option value="#c471f5" label="Violet">
+                </datalist>
+                <small id="color-help" style="color: #666; font-size: 0.85rem;">Hex codes or color names</small>
+            </div>
+            
+            <div class="form-group">
+                <label for="email">Email Domain</label>
+                <input 
+                    type="text" 
+                    id="email" 
+                    name="email"
+                    list="emailDomains"
+                    placeholder="Enter your email..."
+                    autocomplete="off"
+                    aria-describedby="email-help"
+                >
+                <datalist id="emailDomains">
+                    <option value="@gmail.com">
+                    <option value="@yahoo.com">
+                    <option value="@outlook.com">
+                    <option value="@hotmail.com">
+                    <option value="@icloud.com">
+                    <option value="@protonmail.com">
+                </datalist>
+                <small id="email-help" style="color: #666; font-size: 0.85rem;">Common email providers</small>
+            </div>
+            
+            <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 20px;">
+                Submit Form
+            </button>
+        </form>
+        
+        <!-- Success Message -->
+        <div id="successMessage" style="display: none; margin-top: 20px; padding: 20px; background: #d4edda; color: #155724; border-radius: 8px;">
+            <h3>✓ Form Submitted Successfully!</h3>
+            <p>Your preferences have been saved.</p>
+            <div id="submittedData" style="margin-top: 15px; padding: 15px; background: white; border-radius: 6px; color: #333;"></div>
+        </div>
+    </div>
+    
+    <script src="datalist-autocomplete.js"></script>
+</body>
+</html>

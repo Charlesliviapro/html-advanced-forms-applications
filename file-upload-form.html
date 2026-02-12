@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>File Upload Form - Advanced HTML Forms</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <a href="index.html" class="back-link">← Back to Examples</a>
+    
+    <div class="form-container">
+        <h1>Advanced File Upload</h1>
+        <p class="subtitle">Upload images with drag & drop, preview, and validation</p>
+        
+        <form id="fileUploadForm" novalidate>
+            <div class="form-group">
+                <label for="projectName">Project Name *</label>
+                <input 
+                    type="text" 
+                    id="projectName" 
+                    name="projectName" 
+                    required
+                    aria-required="true"
+                    aria-describedby="projectName-error"
+                >
+                <span class="error-message" id="projectName-error" role="alert"></span>
+            </div>
+            
+            <div class="form-group">
+                <label for="description">Description</label>
+                <textarea 
+                    id="description" 
+                    name="description"
+                    placeholder="Describe your project..."
+                ></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label>Upload Images *</label>
+                <div 
+                    class="file-upload-area" 
+                    id="fileUploadArea"
+                    role="button"
+                    tabindex="0"
+                    aria-label="Upload files by clicking or dragging"
+                >
+                    <input 
+                        type="file" 
+                        id="fileInput" 
+                        name="files" 
+                        class="file-input"
+                        multiple 
+                        accept="image/*"
+                        aria-describedby="file-error"
+                    >
+                    <div class="upload-icon" style="font-size: 48px; margin-bottom: 10px;">📁</div>
+                    <p style="font-size: 1.2rem; font-weight: 600; margin-bottom: 5px;">
+                        Click to upload or drag and drop
+                    </p>
+                    <p style="color: #666; font-size: 0.9rem;">
+                        PNG, JPG, GIF up to 5MB (max 5 files)
+                    </p>
+                </div>
+                <span class="error-message" id="file-error" role="alert"></span>
+            </div>
+            
+            <div class="file-preview" id="filePreview" role="list" aria-label="Uploaded files"></div>
+            
+            <div class="form-group" style="margin-top: 30px;">
+                <label>
+                    <input type="checkbox" name="terms" id="terms" required aria-required="true">
+                    I confirm that I have the right to upload these files *
+                </label>
+                <span class="error-message" id="terms-error" role="alert"></span>
+            </div>
+            
+            <button type="submit" class="btn btn-primary" style="margin-top: 20px;">
+                Upload Files
+            </button>
+        </form>
+        
+        <!-- Success Message -->
+        <div id="successMessage" style="display: none; margin-top: 20px; padding: 20px; background: #d4edda; color: #155724; border-radius: 8px; text-align: center;">
+            <h3>✓ Upload Successful!</h3>
+            <p>Your files have been uploaded successfully.</p>
+        </div>
+    </div>
+    
+    <script src="file-upload-form.js"></script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search UI - Advanced HTML Forms</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <a href="index.html" class="back-link">← Back to Examples</a>
+    
+    <div class="form-container">
+        <h1>Advanced Search Interface</h1>
+        <p class="subtitle">Search with filters, sorting, and real-time results</p>
+        
+        <!-- Main Search Box -->
+        <div class="search-container">
+            <form id="searchForm" role="search">
+                <div class="search-box">
+                    <input 
+                        type="search" 
+                        id="searchInput" 
+                        name="query"
+                        placeholder="Search for products, articles, or users..."
+                        autocomplete="off"
+                        aria-label="Search"
+                        aria-describedby="search-help"
+                        style="width: 100%; padding: 15px; font-size: 1.1rem; border: 2px solid #e1e8ed; border-radius: 8px;"
+                    >
+                    <span class="search-icon">🔍</span>
+                </div>
+                <small id="search-help" style="color: #666; margin-top: 5px; display: block;">
+                    Try searching for "laptop", "tutorial", or "user"
+                </small>
+            </form>
+            
+            <!-- Advanced Filters -->
+            <div class="search-filters">
+                <h3 style="margin-bottom: 15px; color: #333;">
+                    <span>Filter Results</span>
+                    <button 
+                        type="button" 
+                        id="toggleFilters" 
+                        class="btn btn-secondary"
+                        style="float: right; padding: 5px 15px; font-size: 0.9rem;"
+                        aria-expanded="true"
+                        aria-controls="filterGroup"
+                    >
+                        Hide Filters
+                    </button>
+                </h3>
+                
+                <div class="filter-group" id="filterGroup">
+                    <div class="form-group">
+                        <label for="category">Category</label>
+                        <select id="category" name="category">
+                            <option value="">All Categories</option>
+                            <option value="products">Products</option>
+                            <option value="articles">Articles</option>
+                            <option value="users">Users</option>
+                            <option value="videos">Videos</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="sortBy">Sort By</label>
+                        <select id="sortBy" name="sortBy">
+                            <option value="relevance">Relevance</option>
+                            <option value="date-desc">Newest First</option>
+                            <option value="date-asc">Oldest First</option>
+                            <option value="popular">Most Popular</option>
+                            <option value="rating">Highest Rated</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="dateRange">Date Range</label>
+                        <select id="dateRange" name="dateRange">
+                            <option value="">Any Time</option>
+                            <option value="today">Today</option>
+                            <option value="week">Past Week</option>
+                            <option value="month">Past Month</option>
+                            <option value="year">Past Year</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="priceRange">Price Range</label>
+                        <select id="priceRange" name="priceRange">
+                            <option value="">Any Price</option>
+                            <option value="0-50">$0 - $50</option>
+                            <option value="50-100">$50 - $100</option>
+                            <option value="100-500">$100 - $500</option>
+                            <option value="500+">$500+</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 15px; display: flex; gap: 10px;">
+                    <button type="button" id="applyFilters" class="btn btn-primary">
+                        Apply Filters
+                    </button>
+                    <button type="button" id="clearFilters" class="btn btn-secondary">
+                        Clear All
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Search Results -->
+        <div class="search-results">
+            <div id="resultsHeader" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h2 style="color: #333;">Search Results</h2>
+                <span id="resultsCount" style="color: #666;" role="status" aria-live="polite">0 results</span>
+            </div>
+            
+            <div id="resultsContainer" role="region" aria-label="Search results" aria-live="polite">
+                <div style="text-align: center; padding: 40px; color: #666;">
+                    <p style="font-size: 1.2rem;">Enter a search term to see results</p>
+                    <p style="margin-top: 10px;">Try: "laptop", "tutorial", "design", or "user"</p>
+                </div>
+            </div>
+            
+            <!-- Loading Indicator -->
+            <div id="loadingIndicator" style="display: none; text-align: center; padding: 20px;">
+                <div style="display: inline-block; width: 40px; height: 40px; border: 4px solid #f3f3f3; border-top: 4px solid #667eea; border-radius: 50%; animation: spin 1s linear infinite;"></div>
+                <p style="margin-top: 10px; color: #666;">Searching...</p>
+            </div>
+        </div>
+    </div>
+    
+    <style>
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+    
+    <script src="search-ui.js"></script>
+</body>
+</html>
