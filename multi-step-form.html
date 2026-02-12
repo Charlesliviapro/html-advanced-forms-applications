@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multi-Step Form Example</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Multi-Step Registration Form</h1>
+        <p class="description">Complete all steps to register your account. Your progress is saved as you move through each step.</p>
+        
+        <!-- Progress Bar -->
+        <div class="progress-bar" role="progressbar" aria-valuenow="1" aria-valuemin="1" aria-valuemax="3">
+            <div class="progress-step active" data-step="1">
+                <div class="progress-circle">1</div>
+                <div class="progress-label">Personal Info</div>
+            </div>
+            <div class="progress-step" data-step="2">
+                <div class="progress-circle">2</div>
+                <div class="progress-label">Account Details</div>
+            </div>
+            <div class="progress-step" data-step="3">
+                <div class="progress-circle">3</div>
+                <div class="progress-label">Preferences</div>
+            </div>
+        </div>
+
+        <form id="multiStepForm" novalidate>
+            <!-- Step 1: Personal Information -->
+            <div class="step active" data-step="1">
+                <h2>Step 1: Personal Information</h2>
+                
+                <div class="form-group">
+                    <label for="firstName">
+                        First Name<span class="required">*</span>
+                    </label>
+                    <input 
+                        type="text" 
+                        id="firstName" 
+                        name="firstName" 
+                        required 
+                        aria-required="true"
+                        aria-describedby="firstNameError"
+                    >
+                    <div class="error-message" id="firstNameError" role="alert"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="lastName">
+                        Last Name<span class="required">*</span>
+                    </label>
+                    <input 
+                        type="text" 
+                        id="lastName" 
+                        name="lastName" 
+                        required 
+                        aria-required="true"
+                        aria-describedby="lastNameError"
+                    >
+                    <div class="error-message" id="lastNameError" role="alert"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="dateOfBirth">
+                        Date of Birth<span class="required">*</span>
+                    </label>
+                    <input 
+                        type="date" 
+                        id="dateOfBirth" 
+                        name="dateOfBirth" 
+                        required 
+                        aria-required="true"
+                        aria-describedby="dateOfBirthError"
+                    >
+                    <div class="error-message" id="dateOfBirthError" role="alert"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">
+                        Phone Number
+                    </label>
+                    <input 
+                        type="tel" 
+                        id="phone" 
+                        name="phone"
+                        placeholder="(123) 456-7890"
+                        pattern="[\(\d{3}\)\s\d{3}-\d{4}]*"
+                        aria-describedby="phoneError"
+                    >
+                    <div class="error-message" id="phoneError" role="alert"></div>
+                </div>
+
+                <div class="button-group">
+                    <button type="button" class="btn btn-primary" onclick="nextStep(1)">
+                        Next Step →
+                    </button>
+                </div>
+            </div>
+
+            <!-- Step 2: Account Details -->
+            <div class="step" data-step="2">
+                <h2>Step 2: Account Details</h2>
+                
+                <div class="form-group">
+                    <label for="email">
+                        Email Address<span class="required">*</span>
+                    </label>
+                    <input 
+                        type="email" 
+                        id="email" 
+                        name="email" 
+                        required 
+                        aria-required="true"
+                        aria-describedby="emailError"
+                    >
+                    <div class="error-message" id="emailError" role="alert"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">
+                        Password<span class="required">*</span>
+                    </label>
+                    <input 
+                        type="password" 
+                        id="password" 
+                        name="password" 
+                        required 
+                        minlength="8"
+                        aria-required="true"
+                        aria-describedby="passwordError passwordHint"
+                    >
+                    <div class="error-message" id="passwordError" role="alert"></div>
+                    <small id="passwordHint" style="color: #666; font-size: 0.875rem;">
+                        Password must be at least 8 characters long
+                    </small>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPassword">
+                        Confirm Password<span class="required">*</span>
+                    </label>
+                    <input 
+                        type="password" 
+                        id="confirmPassword" 
+                        name="confirmPassword" 
+                        required 
+                        aria-required="true"
+                        aria-describedby="confirmPasswordError"
+                    >
+                    <div class="error-message" id="confirmPasswordError" role="alert"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="username">
+                        Username<span class="required">*</span>
+                    </label>
+                    <input 
+                        type="text" 
+                        id="username" 
+                        name="username" 
+                        required 
+                        minlength="3"
+                        aria-required="true"
+                        aria-describedby="usernameError"
+                    >
+                    <div class="error-message" id="usernameError" role="alert"></div>
+                </div>
+
+                <div class="button-group">
+                    <button type="button" class="btn btn-secondary" onclick="prevStep(2)">
+                        ← Previous
+                    </button>
+                    <button type="button" class="btn btn-primary" onclick="nextStep(2)">
+                        Next Step →
+                    </button>
+                </div>
+            </div>
+
+            <!-- Step 3: Preferences -->
+            <div class="step" data-step="3">
+                <h2>Step 3: Preferences</h2>
+                
+                <div class="form-group">
+                    <label for="country">
+                        Country<span class="required">*</span>
+                    </label>
+                    <select 
+                        id="country" 
+                        name="country" 
+                        required
+                        aria-required="true"
+                        aria-describedby="countryError"
+                    >
+                        <option value="">Select a country</option>
+                        <option value="us">United States</option>
+                        <option value="ca">Canada</option>
+                        <option value="uk">United Kingdom</option>
+                        <option value="au">Australia</option>
+                        <option value="de">Germany</option>
+                        <option value="fr">France</option>
+                        <option value="other">Other</option>
+                    </select>
+                    <div class="error-message" id="countryError" role="alert"></div>
+                </div>
+
+                <div class="form-group">
+                    <label>Newsletter Subscription</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <label>
+                                <input type="checkbox" name="newsletter" value="weekly">
+                                Weekly newsletter
+                            </label>
+                        </div>
+                        <div class="checkbox-item">
+                            <label>
+                                <input type="checkbox" name="newsletter" value="monthly">
+                                Monthly digest
+                            </label>
+                        </div>
+                        <div class="checkbox-item">
+                            <label>
+                                <input type="checkbox" name="newsletter" value="updates">
+                                Product updates
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Communication Preference<span class="required">*</span></label>
+                    <div class="radio-group">
+                        <div class="radio-item">
+                            <label>
+                                <input type="radio" name="communication" value="email" required>
+                                Email
+                            </label>
+                        </div>
+                        <div class="radio-item">
+                            <label>
+                                <input type="radio" name="communication" value="sms">
+                                SMS
+                            </label>
+                        </div>
+                        <div class="radio-item">
+                            <label>
+                                <input type="radio" name="communication" value="both">
+                                Both
+                            </label>
+                        </div>
+                    </div>
+                    <div class="error-message" id="communicationError" role="alert"></div>
+                </div>
+
+                <div class="form-group">
+                    <div class="checkbox-item">
+                        <label>
+                            <input type="checkbox" name="terms" id="terms" required>
+                            I agree to the Terms of Service and Privacy Policy<span class="required">*</span>
+                        </label>
+                    </div>
+                    <div class="error-message" id="termsError" role="alert"></div>
+                </div>
+
+                <div class="button-group">
+                    <button type="button" class="btn btn-secondary" onclick="prevStep(3)">
+                        ← Previous
+                    </button>
+                    <button type="submit" class="btn btn-success">
+                        Complete Registration
+                    </button>
+                </div>
+            </div>
+        </form>
+
+        <div class="success-message" id="successMessage">
+            <strong>Success!</strong> Your registration has been completed successfully.
+        </div>
+
+        <div class="nav-links">
+            <a href="index.html">← Back to Examples</a>
+        </div>
+    </div>
+
+    <script src="multi-step-form.js"></script>
+</body>
+</html>

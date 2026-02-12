@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Datalist Autocomplete Example</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Datalist Autocomplete Form</h1>
+        <p class="description">Use autocomplete with datalist for quick data entry. Start typing to see suggestions.</p>
+        
+        <form id="autocompleteForm" novalidate>
+            <div class="form-group">
+                <label for="country">
+                    Country<span class="required">*</span>
+                </label>
+                <div class="autocomplete-wrapper">
+                    <input 
+                        type="text" 
+                        id="country" 
+                        name="country" 
+                        list="countries"
+                        required 
+                        aria-required="true"
+                        aria-describedby="countryError countryHint"
+                        placeholder="Start typing a country name..."
+                        autocomplete="off"
+                    >
+                    <datalist id="countries">
+                        <option value="United States">
+                        <option value="United Kingdom">
+                        <option value="Canada">
+                        <option value="Australia">
+                        <option value="Germany">
+                        <option value="France">
+                        <option value="Spain">
+                        <option value="Italy">
+                        <option value="Japan">
+                        <option value="China">
+                        <option value="India">
+                        <option value="Brazil">
+                        <option value="Mexico">
+                        <option value="South Africa">
+                        <option value="South Korea">
+                        <option value="Netherlands">
+                        <option value="Sweden">
+                        <option value="Norway">
+                        <option value="Denmark">
+                        <option value="Finland">
+                        <option value="Poland">
+                        <option value="Russia">
+                        <option value="Ukraine">
+                        <option value="Turkey">
+                        <option value="Egypt">
+                        <option value="Nigeria">
+                        <option value="Kenya">
+                        <option value="Argentina">
+                        <option value="Chile">
+                        <option value="Colombia">
+                    </datalist>
+                    <div class="autocomplete-hint" id="countryHint">
+                        Start typing to see country suggestions
+                    </div>
+                    <div class="error-message" id="countryError" role="alert"></div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="city">
+                    City<span class="required">*</span>
+                </label>
+                <div class="autocomplete-wrapper">
+                    <input 
+                        type="text" 
+                        id="city" 
+                        name="city" 
+                        list="cities"
+                        required 
+                        aria-required="true"
+                        aria-describedby="cityError cityHint"
+                        placeholder="Start typing a city name..."
+                        autocomplete="off"
+                    >
+                    <datalist id="cities">
+                        <option value="New York">
+                        <option value="Los Angeles">
+                        <option value="Chicago">
+                        <option value="Houston">
+                        <option value="Phoenix">
+                        <option value="London">
+                        <option value="Paris">
+                        <option value="Berlin">
+                        <option value="Madrid">
+                        <option value="Rome">
+                        <option value="Tokyo">
+                        <option value="Beijing">
+                        <option value="Shanghai">
+                        <option value="Mumbai">
+                        <option value="Delhi">
+                        <option value="São Paulo">
+                        <option value="Mexico City">
+                        <option value="Cairo">
+                        <option value="Lagos">
+                        <option value="Nairobi">
+                        <option value="Toronto">
+                        <option value="Sydney">
+                        <option value="Melbourne">
+                        <option value="Amsterdam">
+                        <option value="Stockholm">
+                        <option value="Oslo">
+                        <option value="Copenhagen">
+                        <option value="Helsinki">
+                        <option value="Warsaw">
+                        <option value="Moscow">
+                    </datalist>
+                    <div class="autocomplete-hint" id="cityHint">
+                        Start typing to see city suggestions
+                    </div>
+                    <div class="error-message" id="cityError" role="alert"></div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="programmingLanguage">
+                    Programming Language<span class="required">*</span>
+                </label>
+                <div class="autocomplete-wrapper">
+                    <input 
+                        type="text" 
+                        id="programmingLanguage" 
+                        name="programmingLanguage" 
+                        list="languages"
+                        required 
+                        aria-required="true"
+                        aria-describedby="programmingLanguageError programmingLanguageHint"
+                        placeholder="Start typing a language name..."
+                        autocomplete="off"
+                    >
+                    <datalist id="languages">
+                        <option value="JavaScript">
+                        <option value="Python">
+                        <option value="Java">
+                        <option value="C++">
+                        <option value="C#">
+                        <option value="TypeScript">
+                        <option value="PHP">
+                        <option value="Ruby">
+                        <option value="Go">
+                        <option value="Rust">
+                        <option value="Swift">
+                        <option value="Kotlin">
+                        <option value="Scala">
+                        <option value="R">
+                        <option value="MATLAB">
+                        <option value="Perl">
+                        <option value="Objective-C">
+                        <option value="Dart">
+                        <option value="Elixir">
+                        <option value="Haskell">
+                    </datalist>
+                    <div class="autocomplete-hint" id="programmingLanguageHint">
+                        Select your preferred programming language
+                    </div>
+                    <div class="error-message" id="programmingLanguageError" role="alert"></div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="framework">
+                    Web Framework
+                </label>
+                <div class="autocomplete-wrapper">
+                    <input 
+                        type="text" 
+                        id="framework" 
+                        name="framework" 
+                        list="frameworks"
+                        aria-describedby="frameworkHint"
+                        placeholder="Start typing a framework name..."
+                        autocomplete="off"
+                    >
+                    <datalist id="frameworks">
+                        <option value="React">
+                        <option value="Angular">
+                        <option value="Vue.js">
+                        <option value="Svelte">
+                        <option value="Next.js">
+                        <option value="Nuxt.js">
+                        <option value="Express.js">
+                        <option value="Django">
+                        <option value="Flask">
+                        <option value="FastAPI">
+                        <option value="Spring Boot">
+                        <option value="Ruby on Rails">
+                        <option value="Laravel">
+                        <option value="ASP.NET Core">
+                        <option value="Nest.js">
+                        <option value="Gatsby">
+                        <option value="Ember.js">
+                        <option value="Backbone.js">
+                    </datalist>
+                    <div class="autocomplete-hint" id="frameworkHint">
+                        Optional: Select a web framework you use
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="browser">
+                    Preferred Browser<span class="required">*</span>
+                </label>
+                <div class="autocomplete-wrapper">
+                    <input 
+                        type="text" 
+                        id="browser" 
+                        name="browser" 
+                        list="browsers"
+                        required 
+                        aria-required="true"
+                        aria-describedby="browserError browserHint"
+                        placeholder="Start typing a browser name..."
+                        autocomplete="off"
+                    >
+                    <datalist id="browsers">
+                        <option value="Google Chrome">
+                        <option value="Mozilla Firefox">
+                        <option value="Microsoft Edge">
+                        <option value="Safari">
+                        <option value="Opera">
+                        <option value="Brave">
+                        <option value="Vivaldi">
+                        <option value="Arc">
+                    </datalist>
+                    <div class="autocomplete-hint" id="browserHint">
+                        Which browser do you use for development?
+                    </div>
+                    <div class="error-message" id="browserError" role="alert"></div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="experience">
+                    Years of Experience<span class="required">*</span>
+                </label>
+                <div class="autocomplete-wrapper">
+                    <input 
+                        type="text" 
+                        id="experience" 
+                        name="experience" 
+                        list="experienceLevels"
+                        required 
+                        aria-required="true"
+                        aria-describedby="experienceError experienceHint"
+                        placeholder="Select experience level..."
+                        autocomplete="off"
+                    >
+                    <datalist id="experienceLevels">
+                        <option value="0-1 years">
+                        <option value="1-3 years">
+                        <option value="3-5 years">
+                        <option value="5-10 years">
+                        <option value="10+ years">
+                    </datalist>
+                    <div class="autocomplete-hint" id="experienceHint">
+                        How many years of programming experience do you have?
+                    </div>
+                    <div class="error-message" id="experienceError" role="alert"></div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="comments">
+                    Additional Comments
+                </label>
+                <textarea 
+                    id="comments" 
+                    name="comments" 
+                    rows="4"
+                    placeholder="Any additional information you'd like to share..."
+                ></textarea>
+            </div>
+
+            <div class="button-group">
+                <button type="submit" class="btn btn-primary">
+                    Submit Survey
+                </button>
+                <button type="button" class="btn btn-secondary" onclick="resetForm()">
+                    Reset Form
+                </button>
+            </div>
+        </form>
+
+        <div class="success-message" id="successMessage">
+            <strong>Success!</strong> Your survey response has been submitted successfully.
+        </div>
+
+        <div class="nav-links">
+            <a href="index.html">← Back to Examples</a>
+        </div>
+    </div>
+
+    <script src="datalist-autocomplete.js"></script>
+</body>
+</html>

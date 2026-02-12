@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inline Error Messages Form Example</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Contact Form with Inline Validation</h1>
+        <p class="description">Real-time validation with inline error messages. Errors appear as you type and disappear when corrected.</p>
+        
+        <form id="contactForm" novalidate>
+            <div class="form-group">
+                <label for="fullName">
+                    Full Name<span class="required">*</span>
+                </label>
+                <input 
+                    type="text" 
+                    id="fullName" 
+                    name="fullName" 
+                    required 
+                    minlength="2"
+                    aria-required="true"
+                    aria-describedby="fullNameError"
+                >
+                <div class="error-message" id="fullNameError" role="alert"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="email">
+                    Email Address<span class="required">*</span>
+                </label>
+                <input 
+                    type="email" 
+                    id="email" 
+                    name="email" 
+                    required 
+                    aria-required="true"
+                    aria-describedby="emailError"
+                >
+                <div class="error-message" id="emailError" role="alert"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="phone">
+                    Phone Number<span class="required">*</span>
+                </label>
+                <input 
+                    type="tel" 
+                    id="phone" 
+                    name="phone" 
+                    required
+                    pattern="^\+?[\d\s\-\(\)]+$"
+                    aria-required="true"
+                    aria-describedby="phoneError phoneHint"
+                >
+                <small id="phoneHint" style="color: #666; font-size: 0.875rem;">
+                    Example: +1 (555) 123-4567
+                </small>
+                <div class="error-message" id="phoneError" role="alert"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="company">
+                    Company Name
+                </label>
+                <input 
+                    type="text" 
+                    id="company" 
+                    name="company"
+                    aria-describedby="companyError"
+                >
+                <div class="error-message" id="companyError" role="alert"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="website">
+                    Website URL
+                </label>
+                <input 
+                    type="url" 
+                    id="website" 
+                    name="website"
+                    placeholder="https://example.com"
+                    aria-describedby="websiteError"
+                >
+                <div class="error-message" id="websiteError" role="alert"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="subject">
+                    Subject<span class="required">*</span>
+                </label>
+                <select 
+                    id="subject" 
+                    name="subject" 
+                    required
+                    aria-required="true"
+                    aria-describedby="subjectError"
+                >
+                    <option value="">Select a subject</option>
+                    <option value="general">General Inquiry</option>
+                    <option value="support">Technical Support</option>
+                    <option value="sales">Sales Question</option>
+                    <option value="feedback">Feedback</option>
+                    <option value="partnership">Partnership Opportunity</option>
+                    <option value="other">Other</option>
+                </select>
+                <div class="error-message" id="subjectError" role="alert"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="message">
+                    Message<span class="required">*</span>
+                </label>
+                <textarea 
+                    id="message" 
+                    name="message" 
+                    rows="6"
+                    required
+                    minlength="10"
+                    maxlength="500"
+                    aria-required="true"
+                    aria-describedby="messageError messageCounter"
+                ></textarea>
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <div class="error-message" id="messageError" role="alert"></div>
+                    <small id="messageCounter" style="color: #666; font-size: 0.875rem;">
+                        0 / 500 characters
+                    </small>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="urgency">
+                    Urgency Level<span class="required">*</span>
+                </label>
+                <div class="radio-group">
+                    <div class="radio-item">
+                        <label>
+                            <input type="radio" name="urgency" value="low" required>
+                            Low - Response within 5 business days
+                        </label>
+                    </div>
+                    <div class="radio-item">
+                        <label>
+                            <input type="radio" name="urgency" value="medium">
+                            Medium - Response within 2 business days
+                        </label>
+                    </div>
+                    <div class="radio-item">
+                        <label>
+                            <input type="radio" name="urgency" value="high">
+                            High - Response within 24 hours
+                        </label>
+                    </div>
+                    <div class="radio-item">
+                        <label>
+                            <input type="radio" name="urgency" value="critical">
+                            Critical - Immediate response required
+                        </label>
+                    </div>
+                </div>
+                <div class="error-message" id="urgencyError" role="alert"></div>
+            </div>
+
+            <div class="form-group">
+                <div class="checkbox-item">
+                    <label>
+                        <input type="checkbox" name="subscribe" id="subscribe">
+                        Subscribe to our newsletter for updates and tips
+                    </label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <div class="checkbox-item">
+                    <label>
+                        <input type="checkbox" name="consent" id="consent" required>
+                        I consent to the processing of my personal data<span class="required">*</span>
+                    </label>
+                </div>
+                <div class="error-message" id="consentError" role="alert"></div>
+            </div>
+
+            <div class="button-group">
+                <button type="submit" class="btn btn-primary">
+                    Send Message
+                </button>
+                <button type="button" class="btn btn-secondary" onclick="resetForm()">
+                    Clear Form
+                </button>
+            </div>
+        </form>
+
+        <div class="success-message" id="successMessage">
+            <strong>Success!</strong> Your message has been sent. We'll get back to you soon.
+        </div>
+
+        <div class="nav-links">
+            <a href="index.html">← Back to Examples</a>
+        </div>
+    </div>
+
+    <script src="inline-error-form.js"></script>
+</body>
+</html>

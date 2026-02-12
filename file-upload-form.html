@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>File Upload Form Example</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>File Upload Form</h1>
+        <p class="description">Upload multiple files with drag-and-drop support. See file previews and manage your uploads.</p>
+        
+        <form id="fileUploadForm" novalidate>
+            <div class="form-group">
+                <label for="projectName">
+                    Project Name<span class="required">*</span>
+                </label>
+                <input 
+                    type="text" 
+                    id="projectName" 
+                    name="projectName" 
+                    required 
+                    aria-required="true"
+                    aria-describedby="projectNameError"
+                >
+                <div class="error-message" id="projectNameError" role="alert"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="projectDescription">
+                    Project Description
+                </label>
+                <textarea 
+                    id="projectDescription" 
+                    name="projectDescription" 
+                    rows="4"
+                    aria-describedby="projectDescriptionError"
+                ></textarea>
+                <div class="error-message" id="projectDescriptionError" role="alert"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="fileUpload">
+                    Upload Files<span class="required">*</span>
+                </label>
+                <div class="file-upload-wrapper" id="fileUploadWrapper">
+                    <label for="fileUpload" class="file-upload-label">
+                        <div class="file-icon">📁</div>
+                        <p><strong>Click to upload</strong> or drag and drop</p>
+                        <p style="font-size: 0.875rem; color: #666;">
+                            Supported formats: PDF, DOC, DOCX, TXT, JPG, PNG (Max 10MB per file)
+                        </p>
+                    </label>
+                    <input 
+                        type="file" 
+                        id="fileUpload" 
+                        name="files" 
+                        multiple 
+                        accept=".pdf,.doc,.docx,.txt,.jpg,.jpeg,.png"
+                        aria-describedby="fileUploadError"
+                    >
+                </div>
+                <div class="error-message" id="fileUploadError" role="alert"></div>
+                
+                <div class="file-list" id="fileList" role="list"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="fileCategory">
+                    File Category<span class="required">*</span>
+                </label>
+                <select 
+                    id="fileCategory" 
+                    name="fileCategory" 
+                    required
+                    aria-required="true"
+                    aria-describedby="fileCategoryError"
+                >
+                    <option value="">Select a category</option>
+                    <option value="documents">Documents</option>
+                    <option value="images">Images</option>
+                    <option value="reports">Reports</option>
+                    <option value="presentations">Presentations</option>
+                    <option value="other">Other</option>
+                </select>
+                <div class="error-message" id="fileCategoryError" role="alert"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="tags">
+                    Tags (comma-separated)
+                </label>
+                <input 
+                    type="text" 
+                    id="tags" 
+                    name="tags" 
+                    placeholder="e.g., important, urgent, review"
+                    aria-describedby="tagsHint"
+                >
+                <small id="tagsHint" style="color: #666; font-size: 0.875rem;">
+                    Separate multiple tags with commas
+                </small>
+            </div>
+
+            <div class="form-group">
+                <div class="checkbox-item">
+                    <label>
+                        <input type="checkbox" name="notify" id="notify">
+                        Send email notification when files are processed
+                    </label>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button type="submit" class="btn btn-primary">
+                    Upload Files
+                </button>
+                <button type="button" class="btn btn-secondary" onclick="resetForm()">
+                    Reset Form
+                </button>
+            </div>
+        </form>
+
+        <div class="success-message" id="successMessage">
+            <strong>Success!</strong> Your files have been uploaded successfully.
+        </div>
+
+        <div class="nav-links">
+            <a href="index.html">← Back to Examples</a>
+        </div>
+    </div>
+
+    <script src="file-upload-form.js"></script>
+</body>
+</html>
